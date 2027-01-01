@@ -96,10 +96,10 @@ input[type=text],textarea{width:100%;border:1px solid #d8e6ea;border-radius:10px
    <div class="info"><small>Bandung → Jakarta</small><label class="note">Kelas / tempoh</label><input class="travel-edit" data-key="whoosh2desc" value="Premium Economy · 30 min"><label class="note">Harga IDR / pax</label><input class="travel-edit" data-key="whoosh2idr" type="number" value="275000"><label class="note">Harga RM / pax</label><input class="travel-edit" data-key="whoosh2myr" type="number" value="62"></div>
   </div><p class="note">Pickup kereta sewa di Padalarang; pulangkan kereta Bandung di train station sebelum naik Whoosh. Perubahan disimpan automatik.</p></div>
   <div class="panel"><h3>🚗 Kereta sewa & transfer <span class="note">· boleh edit</span></h3><div class="info-grid">
-   <div class="info"><small>Bandung · 3 hari</small><label class="note">RM / hari</label><input class="travel-edit" data-key="carBandungDay" type="number" value="170"><label class="note">Jumlah hari</label><input class="travel-edit" data-key="carBandungDays" type="number" value="3"></div>
-   <div class="info"><small>Jakarta · 2 hari</small><label class="note">RM / hari</label><input class="travel-edit" data-key="carJakartaDay" type="number" value="170"><label class="note">Jumlah hari</label><input class="travel-edit" data-key="carJakartaDays" type="number" value="2"></div>
-   <div class="info"><small>JB → KLIA</small><label class="note">Bilangan pax</label><input class="travel-edit" data-key="busPax" type="number" value="3"><label class="note">Jumlah RM</label><input class="travel-edit" data-key="busTotal" type="number" value="180"></div>
-   <div class="info"><small>KLIA ↔ Salak Tinggi</small><label class="note">Jumlah RM</label><input class="travel-edit" data-key="trainTotal" type="number" value="22.60"></div>
+   <div class="info"><small>Bandung · 3 hari</small><label class="note">RM / hari</label><input class="travel-edit" data-key="carBandungDay" type="number" value="170"><label class="note">Jumlah hari</label><input class="travel-edit" data-key="carBandungDays" type="number" value="3"><p class="note" style="margin:6px 0 2px">Jumlah sewa</p><strong id="carBandungTotal">RM510.00</strong></div>
+   <div class="info"><small>Jakarta · 2 hari</small><label class="note">RM / hari</label><input class="travel-edit" data-key="carJakartaDay" type="number" value="170"><label class="note">Jumlah hari</label><input class="travel-edit" data-key="carJakartaDays" type="number" value="2"><p class="note" style="margin:6px 0 2px">Jumlah sewa</p><strong id="carJakartaTotal">RM340.00</strong></div>
+   <div class="info"><small>JB → KLIA</small><label class="note">Bilangan pax</label><input class="travel-edit" data-key="busPax" type="number" min="0" value="3"><label class="note">Harga tiket / pax (RM)</label><input class="travel-edit" data-key="busPrice" type="number" min="0" step="0.01" value="60"><p class="note" style="margin:6px 0 2px">Jumlah tiket</p><strong id="busTotal">RM180.00</strong></div>
+   <div class="info"><small>KLIA ↔ Salak Tinggi</small><label class="note">Bilangan pax</label><input class="travel-edit" data-key="trainPax" type="number" min="0" value="5"><label class="note">Harga tiket / pax (RM)</label><input class="travel-edit" data-key="trainPrice" type="number" min="0" step="0.01" value="4.52"><p class="note" style="margin:6px 0 2px">Jumlah tiket</p><strong id="trainTotal">RM22.60</strong></div>
   </div><p class="note">Isi harga sebenar apabila sudah confirm. Semua nilai boleh diubah.</p></div>
  </div>
 </section>
@@ -175,8 +175,28 @@ const note=document.getElementById("personalNote");note.value=localStorage.getIt
 document.querySelectorAll(".travel-edit").forEach(el=>{
  const saved=JSON.parse(localStorage.getItem("jbTravelEdits")||"{}");
  if(saved[el.dataset.key]!==undefined) el.value=saved[el.dataset.key];
- el.addEventListener("change",()=>{let v=JSON.parse(localStorage.getItem("jbTravelEdits")||"{}");v[el.dataset.key]=el.value;localStorage.setItem("jbTravelEdits",JSON.stringify(v))});
+ el.addEventListener("input",()=>{
+   let v=JSON.parse(localStorage.getItem("jbTravelEdits")||"{}");
+   v[el.dataset.key]=el.value;
+   localStorage.setItem("jbTravelEdits",JSON.stringify(v));
+   updateCarTotals();
+ });
 });
+function updateCarTotals(){
+ const bdDay=Number(document.querySelector('[data-key="carBandungDay"]').value)||0;
+ const bdDays=Number(document.querySelector('[data-key="carBandungDays"]').value)||0;
+ const jkDay=Number(document.querySelector('[data-key="carJakartaDay"]').value)||0;
+ const jkDays=Number(document.querySelector('[data-key="carJakartaDays"]').value)||0;
+ const busPax=Number(document.querySelector('[data-key="busPax"]').value)||0;
+ const busPrice=Number(document.querySelector('[data-key="busPrice"]').value)||0;
+ const trainPax=Number(document.querySelector('[data-key="trainPax"]').value)||0;
+ const trainPrice=Number(document.querySelector('[data-key="trainPrice"]').value)||0;
+ document.getElementById("carBandungTotal").textContent="RM"+(bdDay*bdDays).toFixed(2);
+ document.getElementById("carJakartaTotal").textContent="RM"+(jkDay*jkDays).toFixed(2);
+ document.getElementById("busTotal").textContent="RM"+(busPax*busPrice).toFixed(2);
+ document.getElementById("trainTotal").textContent="RM"+(trainPax*trainPrice).toFixed(2);
+}
+updateCarTotals();
 // Ticket calculator
 const ticketPrice=document.getElementById("ticketPrice"),ticketPax=document.getElementById("ticketPax"),customPaxWrap=document.getElementById("customPaxWrap"),customPax=document.getElementById("customPax");
 function calcTicket(){let pax=ticketPax.value==="custom"?Math.max(0,Number(customPax.value)||0):Number(ticketPax.value);customPaxWrap.classList.toggle("hidden",ticketPax.value!=="custom");document.getElementById("ticketTotal").textContent="RM"+((Number(ticketPrice.value)||0)*pax).toFixed(2)}
