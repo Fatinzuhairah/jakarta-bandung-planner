@@ -53,7 +53,7 @@ h1{font-size:clamp(36px,7vw,62px);line-height:.98;margin:10px 0 12px;letter-spac
 input[type=text],textarea{width:100%;border:1px solid #d8e6ea;border-radius:10px;padding:10px;background:white;color:var(--ink);outline:none}textarea{min-height:70px;resize:vertical}
 .modal{position:fixed;inset:0;background:#092b3acc;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}.modal.show{display:flex}.dialog{width:min(100%,430px);background:white;border-radius:20px;padding:19px;box-shadow:0 25px 80px #001c2c55}.dialog h3{margin:0 0 13px}.field{margin:10px 0}.field label{font-size:11px;font-weight:800;color:#557183;display:block;margin-bottom:5px}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
 .footer{text-align:center;color:#77909e;font-size:11px;padding:20px 0}
-.hidden{display:none!important}
+.hidden{display:none!important}.travel-edit{margin:4px 0 8px;padding:8px!important;font-size:12px!important}.spend-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;border-bottom:1px solid #edf2f4;padding:10px 0;font-size:12px}.spend-row strong{display:block}.spend-row small{color:var(--muted)}.spend-buttons{display:flex;gap:4px}.spend-buttons button{border:0;background:#edf6f8;border-radius:8px;padding:6px 8px;color:#456}.spend-total{font-weight:900;color:var(--blue)}
 @media(min-width:700px){.hero{border-radius:0 0 28px 28px;margin-left:0;margin-right:0;padding:24px 34px 32px}.app{padding-left:24px;padding-right:24px}.hero-content{margin-top:80px}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}.two-col .panel{margin-bottom:14px}}
 @media(max-width:420px){.hero{min-height:390px}.activity{grid-template-columns:55px 1fr auto;gap:8px}.act-actions{flex-direction:column}.quickstats{gap:6px}.stat{padding:11px 9px}.stat b{font-size:15px}.stat small{font-size:10px}}
 </style>
@@ -91,16 +91,16 @@ input[type=text],textarea{width:100%;border:1px solid #d8e6ea;border-radius:10px
    <div class="info"><small>Bandung · 27–29 Jan</small><strong>California Hotel Bandung<br>2 malam · 1 Exec + 1 Deluxe</strong></div>
    <div class="info"><small>Jakarta · 29–31 Jan</small><strong>Dreamtel Jakarta Hotel<br>2 malam · 3 Standard (interconnecting)</strong></div>
   </div><p class="note">Kedua-dua hotel ditandakan paid dalam itinerary asal.</p></div>
-  <div class="panel"><h3>🚄 Whoosh Train</h3><div class="info-grid">
-   <div class="info"><small>Jakarta → Bandung</small><strong>Premium Economy · 30 min</strong><span class="note">IDR 275,000 ≈ RM62/pax</span></div>
-   <div class="info"><small>Bandung → Jakarta</small><strong>Premium Economy · 30 min</strong><span class="note">IDR 275,000 ≈ RM62/pax</span></div>
-  </div><p class="note">Pickup kereta sewa di Padalarang; pulangkan kereta Bandung di train station sebelum naik Whoosh.</p></div>
-  <div class="panel"><h3>🚗 Kereta sewa & transfer</h3><div class="info-grid">
-   <div class="info"><small>Bandung · 3 hari</small><strong>RM170/hari · RM510</strong></div>
-   <div class="info"><small>Jakarta · 2 hari</small><strong>RM170/hari · RM340</strong></div>
-   <div class="info"><small>JB → KLIA</small><strong>Bas 3 pax · RM180</strong></div>
-   <div class="info"><small>KLIA ↔ Salak Tinggi</small><strong>Train · RM22.60</strong></div>
-  </div></div>
+  <div class="panel"><h3>🚄 Whoosh Train <span class="note">· boleh edit</span></h3><div class="info-grid">
+   <div class="info"><small>Jakarta → Bandung</small><label class="note">Kelas / tempoh</label><input class="travel-edit" data-key="whoosh1desc" value="Premium Economy · 30 min"><label class="note">Harga IDR / pax</label><input class="travel-edit" data-key="whoosh1idr" type="number" value="275000"><label class="note">Harga RM / pax</label><input class="travel-edit" data-key="whoosh1myr" type="number" value="62"></div>
+   <div class="info"><small>Bandung → Jakarta</small><label class="note">Kelas / tempoh</label><input class="travel-edit" data-key="whoosh2desc" value="Premium Economy · 30 min"><label class="note">Harga IDR / pax</label><input class="travel-edit" data-key="whoosh2idr" type="number" value="275000"><label class="note">Harga RM / pax</label><input class="travel-edit" data-key="whoosh2myr" type="number" value="62"></div>
+  </div><p class="note">Pickup kereta sewa di Padalarang; pulangkan kereta Bandung di train station sebelum naik Whoosh. Perubahan disimpan automatik.</p></div>
+  <div class="panel"><h3>🚗 Kereta sewa & transfer <span class="note">· boleh edit</span></h3><div class="info-grid">
+   <div class="info"><small>Bandung · 3 hari</small><label class="note">RM / hari</label><input class="travel-edit" data-key="carBandungDay" type="number" value="170"><label class="note">Jumlah hari</label><input class="travel-edit" data-key="carBandungDays" type="number" value="3"></div>
+   <div class="info"><small>Jakarta · 2 hari</small><label class="note">RM / hari</label><input class="travel-edit" data-key="carJakartaDay" type="number" value="170"><label class="note">Jumlah hari</label><input class="travel-edit" data-key="carJakartaDays" type="number" value="2"></div>
+   <div class="info"><small>JB → KLIA</small><label class="note">Bilangan pax</label><input class="travel-edit" data-key="busPax" type="number" value="3"><label class="note">Jumlah RM</label><input class="travel-edit" data-key="busTotal" type="number" value="180"></div>
+   <div class="info"><small>KLIA ↔ Salak Tinggi</small><label class="note">Jumlah RM</label><input class="travel-edit" data-key="trainTotal" type="number" value="22.60"></div>
+  </div><p class="note">Isi harga sebenar apabila sudah confirm. Semua nilai boleh diubah.</p></div>
  </div>
 </section>
 <section id="costs" class="section hidden">
@@ -111,14 +111,26 @@ input[type=text],textarea{width:100%;border:1px solid #d8e6ea;border-radius:10px
   <div class="info"><small>Train KLIA–Salak Tinggi</small><strong>RM22.60</strong></div><div class="info"><small>Parking Salak Tinggi</small><strong>RM50 (target)</strong></div>
   <div class="info"><small>Whoosh return</small><strong>RM124/pax</strong></div><div class="info"><small>Parking Jakarta–Bandung</small><strong>Target RM50</strong></div>
  </div><p class="note">Jumlah di atas bukan jumlah keseluruhan trip: tidak termasuk semua tiket masuk, makan, shopping dan kos lain. Harga tiket masuk Day 1 dicatat RM150 / RM96 per pax dalam nota asal.</p></div>
- <div class="panel"><h3>🎟 Tiket masuk</h3>
-  <div class="info"><small>Day 1 · 27 Jan</small><strong>RM150 / RM96 per pax</strong><p class="note">Jumlah item dalam nota: RM45 + RM22 + RM2.50 + RM8 + RM37 + RM6 + RM11 + RM9 + RM8.</p></div>
-  <div class="info" style="margin-top:9px"><small>Day 2 · 28 Jan</small><strong>RM53 per pax</strong><p class="note">RM28 + RM1.20 + RM23.</p></div>
+ <div class="panel"><h3>🎟 Kalkulator tiket</h3><p class="note">Masukkan harga satu tiket dalam RM. Pilih bilangan orang untuk kira jumlah.</p>
+  <div class="info-grid"><div class="field"><label>Harga 1 tiket (RM)</label><input id="ticketPrice" type="number" min="0" step="0.01" value="62"></div><div class="field"><label>Bilangan pax</label><select id="ticketPax"><option value="4">4 pax</option><option value="6" selected>6 pax</option><option value="custom">Custom</option></select></div></div>
+  <div class="field hidden" id="customPaxWrap"><label>Masukkan bilangan pax</label><input id="customPax" type="number" min="1" value="1"></div>
+  <div class="info" style="margin-top:8px"><small>Jumlah tiket</small><strong id="ticketTotal">RM372.00</strong></div>
+ </div>
+ <div class="panel"><h3>💱 Kalkulator MYR ↔ IDR</h3><p class="note">Kadar tukaran boleh diubah mengikut money changer / kadar semasa. Nilai awal anggaran sahaja.</p>
+  <div class="field"><label>Kadar tukaran (1 MYR = berapa IDR?)</label><input id="fxRate" type="number" min="1" step="1" value="4400"></div>
+  <div class="info-grid"><div class="field"><label>MYR (RM)</label><input id="fxMyr" type="number" min="0" step="0.01" value="100"></div><div class="field"><label>IDR (Rp)</label><input id="fxIdr" type="number" min="0" step="1" value="440000"></div></div>
+  <p class="note" id="fxHint">RM100 ≈ IDR 440,000</p>
+ </div>
+ <div class="panel"><h3>🧾 Rekod spending sebenar</h3><p class="note">Masukkan perbelanjaan semasa trip. Boleh tambah, edit atau padam rekod. Rekod disimpan dalam browser ini.</p>
+  <div class="info-grid"><div class="field"><label>Tarikh / hari</label><input id="spendDate" type="text" placeholder="Contoh: 27 Jan · Day 1"></div><div class="field"><label>Kategori / item</label><input id="spendItem" type="text" placeholder="Contoh: Lunch / parking"></div><div class="field"><label>Amaun</label><input id="spendAmount" type="number" min="0" step="0.01" placeholder="0.00"></div><div class="field"><label>Mata wang</label><select id="spendCurrency"><option value="MYR">MYR (RM)</option><option value="IDR">IDR (Rp)</option></select></div></div>
+  <button class="primary" id="addSpend">＋ Tambah spending</button>
+  <div class="info" style="margin-top:12px"><small>Jumlah spending direkodkan (anggaran RM)</small><strong id="spendGrand">RM0.00</strong></div>
+  <div id="spendList"></div>
  </div>
 </section>
 <section id="checklist" class="section hidden">
  <div class="section-head"><div><h2>Travel checklist</h2><p>Tandakan bila sudah siap. Status disimpan dalam browser ini.</p></div></div>
- <div class="panel"><h3>📋 Sebelum bertolak</h3><div id="checks"></div></div>
+ <div class="panel"><h3>📋 Sebelum bertolak</h3><div id="checks"></div><div class="field" style="margin-top:12px"><label>Tambah checklist sendiri</label><div style="display:flex;gap:8px"><input id="newCheck" type="text" placeholder="Contoh: Beli SIM card"><button class="primary" id="addCheck">Tambah</button></div></div></div>
  <div class="panel"><h3>📝 Nota tambahan</h3><textarea id="personalNote" placeholder="Tulis reminder, nombor booking, atau nota penting di sini..."></textarea><p class="note">Nota disimpan secara automatik pada peranti ini.</p></div>
 </section>
 </main>
@@ -158,6 +170,34 @@ const checkItems=["Semak passport / dokumen perjalanan","Flight booking & baggag
 const checksEl=document.getElementById("checks");checksEl.innerHTML=checkItems.map((x,i)=>`<label class="checkline"><input type="checkbox" data-check="${i}"><span>${x}</span></label>`).join("");
 checksEl.querySelectorAll("input").forEach(el=>{el.checked=JSON.parse(localStorage.getItem("jbChecks")||"{}")[el.dataset.check]||false;el.onchange=()=>{let s=JSON.parse(localStorage.getItem("jbChecks")||"{}");s[el.dataset.check]=el.checked;localStorage.setItem("jbChecks",JSON.stringify(s))}});
 const note=document.getElementById("personalNote");note.value=localStorage.getItem("jbNote")||"";note.oninput=()=>localStorage.setItem("jbNote",note.value);
+
+// Editable transport and Whoosh values
+document.querySelectorAll(".travel-edit").forEach(el=>{
+ const saved=JSON.parse(localStorage.getItem("jbTravelEdits")||"{}");
+ if(saved[el.dataset.key]!==undefined) el.value=saved[el.dataset.key];
+ el.addEventListener("change",()=>{let v=JSON.parse(localStorage.getItem("jbTravelEdits")||"{}");v[el.dataset.key]=el.value;localStorage.setItem("jbTravelEdits",JSON.stringify(v))});
+});
+// Ticket calculator
+const ticketPrice=document.getElementById("ticketPrice"),ticketPax=document.getElementById("ticketPax"),customPaxWrap=document.getElementById("customPaxWrap"),customPax=document.getElementById("customPax");
+function calcTicket(){let pax=ticketPax.value==="custom"?Math.max(0,Number(customPax.value)||0):Number(ticketPax.value);customPaxWrap.classList.toggle("hidden",ticketPax.value!=="custom");document.getElementById("ticketTotal").textContent="RM"+((Number(ticketPrice.value)||0)*pax).toFixed(2)}
+[ticketPrice,ticketPax,customPax].forEach(x=>x.addEventListener("input",calcTicket));calcTicket();
+// Currency calculator, editable rate; sync direction based on last edited field
+const fxRate=document.getElementById("fxRate"),fxMyr=document.getElementById("fxMyr"),fxIdr=document.getElementById("fxIdr");
+const oldRate=localStorage.getItem("jbFxRate");if(oldRate)fxRate.value=oldRate;
+function fxFromMyr(){let r=Number(fxRate.value)||0;fxIdr.value=Math.round((Number(fxMyr.value)||0)*r);document.getElementById("fxHint").textContent=`RM${Number(fxMyr.value||0).toFixed(2)} ≈ IDR ${Math.round((Number(fxMyr.value)||0)*r).toLocaleString("en-US")}`}
+function fxFromIdr(){let r=Number(fxRate.value)||1;fxMyr.value=((Number(fxIdr.value)||0)/r).toFixed(2);document.getElementById("fxHint").textContent=`IDR ${Number(fxIdr.value||0).toLocaleString("en-US")} ≈ RM${Number(fxMyr.value).toFixed(2)}`}
+fxMyr.addEventListener("input",fxFromMyr);fxIdr.addEventListener("input",fxFromIdr);fxRate.addEventListener("input",()=>{localStorage.setItem("jbFxRate",fxRate.value);fxFromMyr()});fxFromMyr();
+// Actual spending register
+let spends=JSON.parse(localStorage.getItem("jbSpends")||"[]"),editingSpend=-1;
+function saveSpends(){localStorage.setItem("jbSpends",JSON.stringify(spends));renderSpends()}
+function renderSpends(){let root=document.getElementById("spendList"),sum=0;root.innerHTML=spends.map((s,i)=>{let rm=s.currency==="IDR"?(Number(s.amount)/(Number(fxRate.value)||4400)):Number(s.amount);sum+=rm;return `<div class="spend-row"><div><strong>${esc(s.item)} · ${s.currency==="IDR"?"Rp":"RM"}${Number(s.amount).toLocaleString("en-US")}</strong><small>${esc(s.date)} · ≈ RM${rm.toFixed(2)}</small></div><div class="spend-buttons"><button onclick="editSpend(${i})">Edit</button><button onclick="deleteSpend(${i})">×</button></div></div>`}).join("")||'<p class="note">Belum ada spending direkodkan.</p>';document.getElementById("spendGrand").textContent="RM"+sum.toFixed(2)}
+document.getElementById("addSpend").onclick=()=>{let date=document.getElementById("spendDate").value.trim(),item=document.getElementById("spendItem").value.trim(),amount=Number(document.getElementById("spendAmount").value),currency=document.getElementById("spendCurrency").value;if(!item||!Number.isFinite(amount)||amount<0){alert("Sila isi item dan amaun yang sah.");return}let row={date,item,amount,currency};if(editingSpend>=0){spends[editingSpend]=row;editingSpend=-1;document.getElementById("addSpend").textContent="＋ Tambah spending"}else spends.push(row);document.getElementById("spendDate").value="";document.getElementById("spendItem").value="";document.getElementById("spendAmount").value="";saveSpends()};
+window.editSpend=i=>{let s=spends[i];editingSpend=i;document.getElementById("spendDate").value=s.date;document.getElementById("spendItem").value=s.item;document.getElementById("spendAmount").value=s.amount;document.getElementById("spendCurrency").value=s.currency;document.getElementById("addSpend").textContent="Simpan perubahan";document.getElementById("spendDate").scrollIntoView({behavior:"smooth",block:"center"})};
+window.deleteSpend=i=>{if(confirm("Padam rekod spending ini?")){spends.splice(i,1);saveSpends()}};renderSpends();
+// Additional checklist entries
+let extraChecks=JSON.parse(localStorage.getItem("jbExtraChecks")||"[]");
+function drawExtraChecks(){let host=document.getElementById("checks");host.querySelectorAll("[data-extra]").forEach(x=>x.remove());extraChecks.forEach((item,i)=>{let lab=document.createElement("label");lab.className="checkline";lab.dataset.extra="1";let cb=document.createElement("input");cb.type="checkbox";cb.checked=!!item.done;cb.onchange=()=>{extraChecks[i].done=cb.checked;localStorage.setItem("jbExtraChecks",JSON.stringify(extraChecks))};let span=document.createElement("span");span.textContent=item.text;let del=document.createElement("button");del.className="mini";del.type="button";del.textContent="×";del.onclick=()=>{extraChecks.splice(i,1);localStorage.setItem("jbExtraChecks",JSON.stringify(extraChecks));drawExtraChecks()};lab.append(cb,span,del);host.append(lab)})}
+document.getElementById("addCheck").onclick=()=>{let input=document.getElementById("newCheck"),v=input.value.trim();if(!v)return;extraChecks.push({text:v,done:false});localStorage.setItem("jbExtraChecks",JSON.stringify(extraChecks));input.value="";drawExtraChecks()};drawExtraChecks();
 function countdown(){const target=new Date("2027-01-27T00:00:00+07:00").getTime();const now=Date.now();const days=Math.ceil((target-now)/86400000);document.getElementById("daysLeft").textContent=Math.max(0,days);document.getElementById("countTitle").textContent=days>0?"Hari lagi!":days===0?"Hari ini!":"Trip bermula";document.getElementById("countSub").textContent=days>0?"Menuju trip bermula":days===0?"Selamat bercuti!":"Selamat menikmati kenangan!"}
 countdown();render();
 </script>
